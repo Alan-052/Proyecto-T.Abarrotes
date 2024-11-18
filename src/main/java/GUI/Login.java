@@ -1,11 +1,10 @@
 package GUI;
 
 import Control.UserControl;
-
-import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import javax.swing.*;
 
 public class Login extends JFrame {
     private JButton ingresar, nuevo;
@@ -18,7 +17,7 @@ public class Login extends JFrame {
     public Login() {
         setTitle("Inicio de sesión");
         setSize(1080, 720);
-        userControl = new UserControl(); // Crear instancia de UserControl
+        userControl = new UserControl(); // Crea instancia de UserControl
         componentes();
         this.setResizable(true);
         setLocationRelativeTo(null);
@@ -34,8 +33,8 @@ public class Login extends JFrame {
 
     public void componentes() {
         // Labels
-        usuario = new JLabel("Usuario:");
-        usuario.setBounds(100, 200, 100, 20);
+        usuario = new JLabel("Usuario/Correo:");
+        usuario.setBounds(100, 200, 150, 20);
         usuario.setFont(new java.awt.Font("Lucida Sans", 0, 16));
 
         contraseña = new JLabel("Contraseña:");
@@ -61,11 +60,19 @@ public class Login extends JFrame {
             public void actionPerformed(ActionEvent e) {
                 String usuarioIngresado = usuarioT.getText();
                 String contraseñaIngresada = new String(contraseñaT.getPassword());
-                if (userControl.validarUsuario(usuarioIngresado, contraseñaIngresada)) {
-                    new Home();
+
+                boolean esCorreo = usuarioIngresado.contains("@");
+                boolean esValido = esCorreo ?
+                        userControl.validarCorreo(usuarioIngresado, contraseñaIngresada) :
+                        userControl.validarUsuario(usuarioIngresado, contraseñaIngresada);
+
+                if (esValido) {
+                    userControl.registrarInicioSesion(usuarioIngresado); // Registra evento de inicio de sesión
+                    UserControl.setCurrentUser(usuarioIngresado); // Actualiza currentUser o usuarioactual
+                    new Home().setVisible(true);
                     dispose();
                 } else {
-                    JOptionPane.showMessageDialog(paneldat, "Usuario o contraseña incorrectos.", "Error", JOptionPane.ERROR_MESSAGE);
+                    JOptionPane.showMessageDialog(paneldat, "Usuario, correo o contraseña incorrectos.", "Error", JOptionPane.ERROR_MESSAGE);
                 }
             }
         });
@@ -76,9 +83,8 @@ public class Login extends JFrame {
         nuevo.setFont(new java.awt.Font("Lucida Sans", 0, 14));
         nuevo.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent e) {
-                String nuevoUsuario = usuarioT.getText();
-                String nuevaContraseña = new String(contraseñaT.getPassword());
-                userControl.agregarUsuario(nuevoUsuario, nuevaContraseña, paneldat);
+                new NuevoUsuario().setVisible(true);
+                dispose();
             }
         });
 
@@ -93,16 +99,15 @@ public class Login extends JFrame {
         paneldat.add(usuarioT);
         paneldat.add(contraseñaT);
 
-        panelimg = new JPanel();
-        panelimg.setLayout(null);
+        panelimg = new JPanel(new BorderLayout());
         panelimg.setBackground(new java.awt.Color(110, 84, 108));
         panelimg.setPreferredSize(new Dimension(320, 420));
 
-        titulo = new JLabel("Tienda de Abarrotes");
-        titulo.setBounds(70, 200, 200, 30);
-        titulo.setFont(new java.awt.Font("Harlow Solid Italic", 0, 20));
-        titulo.setForeground(Color.WHITE);
-        panelimg.add(titulo);
+        ImageIcon icon = new ImageIcon(getClass().getResource("/logo.png"));
+        titulo = new JLabel(icon);
+        titulo.setHorizontalAlignment(JLabel.CENTER);
+        titulo.setVerticalAlignment(JLabel.CENTER);
+        panelimg.add(titulo, BorderLayout.CENTER);
     }
 
     public static void main(String[] args) {

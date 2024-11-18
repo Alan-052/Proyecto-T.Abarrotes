@@ -27,7 +27,7 @@ public class BusquedaControl {
                 Cell cell = row.getCell(0); // Leer la primera columna
                 if (cell != null && cell.getCellType() == CellType.STRING) {
                     String proveedor = cell.getStringCellValue();
-                    if (proveedor.equalsIgnoreCase(proveedorBuscado)) {
+                    if (proveedor.toLowerCase().contains(proveedorBuscado.toLowerCase())) { // Verifica si contiene la cadena buscada
                         resultados.put(proveedor, resultados.getOrDefault(proveedor, 0) + 1);
                     }
                 }
@@ -51,19 +51,21 @@ public class BusquedaControl {
 
             while (rowIterator.hasNext()) {
                 Row row = rowIterator.next();
-                Cell cell = row.getCell(1); // Leer la segunda columna (producto)
+                Cell cell = row.getCell(1); // Lee la segunda columna (producto)
                 if (cell != null && cell.getCellType() == CellType.STRING) {
                     String producto = cell.getStringCellValue();
-                    if (producto.equalsIgnoreCase(productoBuscado)) {
-                        Cell precioCell = row.getCell(2); // Leer la tercera columna (precio)
-                        Cell stockCell = row.getCell(3); // Leer la cuarta columna (stock)
+                    if (producto.toLowerCase().contains(productoBuscado.toLowerCase())) { // Verifica si contiene la cadena buscada
+                        Cell precioCell = row.getCell(2); // Lee la tercera columna (precio)
+                        Cell stockCell = row.getCell(3); // Lee la cuarta columna (stock)
+                        //estas dos siguientes lineas basicamente comprueban que la celda de precio y stock sean numeros y no esten vacias, se usan operadores ternarios
                         double precio = (precioCell != null && precioCell.getCellType() == CellType.NUMERIC) ? precioCell.getNumericCellValue() : 0;
                         double stock = (stockCell != null && stockCell.getCellType() == CellType.NUMERIC) ? stockCell.getNumericCellValue() : 0;
                         model.addRow(new Object[]{producto, precio, stock});
                     }
                 }
             }
-            workbook.close();
+            //Las siguientes lineas solo liberan recursos que ya no se utilizan y se cierra el excel que se modifico o se leyó
+            workbook.close(); 
             file.close();
         } catch (IOException e) {
             e.printStackTrace();
