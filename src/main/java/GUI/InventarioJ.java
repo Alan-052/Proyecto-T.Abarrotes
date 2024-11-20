@@ -18,7 +18,7 @@ public class InventarioJ extends JFrame {
         componentes();
         this.setVisible(true);
         setLocationRelativeTo(null); // Posiciona la ventana en el centro
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // Operación que se va a realizar cuando se cierre la ventana
+        setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE); // Operación que se va a realizar cuando se cierre la ventana
         setJMenuBar(Menu.createMenuBar(this));
     }
 

@@ -29,7 +29,7 @@ public class PuntoVenta extends JFrame {
 
         setTitle("Punto de Venta");
         setSize(1080, 720);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         setLocationRelativeTo(null);
         setLayout(new BorderLayout());
         setJMenuBar(Menu.createMenuBar(this));

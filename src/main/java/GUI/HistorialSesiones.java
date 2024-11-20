@@ -18,7 +18,7 @@ public class HistorialSesiones extends JFrame {
     public HistorialSesiones() {
         setTitle("Historial de Sesiones");
         setSize(1080, 720);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         setLocationRelativeTo(null);
         setJMenuBar(Menu.createMenuBar(this)); // Añadir el menú
         initComponents();

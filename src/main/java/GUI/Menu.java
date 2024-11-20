@@ -150,7 +150,7 @@ public class Menu {
 
                 if (confirmed == JOptionPane.OK_OPTION) {
                     userControl.registrarCierreSesion(currentUser); // Registrar evento de cierre de sesión
-                    new Login();
+                     System.exit(0);
                     currentFrame.dispose();
                 }
             }

@@ -25,7 +25,7 @@ public class CorteCaja extends JFrame {
     public CorteCaja() {
         setTitle("Corte de Caja");
         setSize(1080, 720);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
         setLocationRelativeTo(null);
         setJMenuBar(Menu.createMenuBar(this)); // Añadir el menú
         initComponents();

@@ -17,7 +17,7 @@ public class Home extends JFrame {
     public Home() { // Constructor de Home
         setTitle("Inicio");
         setSize(1080, 720);
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // Operación que se va a realizar cuando se cierre la ventana
+        setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE); // Operación que se va a realizar cuando se cierre la ventana
         setLocationRelativeTo(null); // Posiciona la ventana en el centro
         setJMenuBar(Menu.createMenuBar(this));
 

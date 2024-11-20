@@ -28,7 +28,7 @@ public class ConsultarProveedores extends JFrame {
         componentes(); // Inicializa los componentes de la ventana
         this.setVisible(true); // Hace visible la ventana
         setLocationRelativeTo(null); // Centra la ventana en la pantalla
-        setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // Define la acción al cerrar la ventana
+        setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE); // Define la acción al cerrar la ventana
         setJMenuBar(Menu.createMenuBar(this)); // Agrega la barra de menú
     }
 
